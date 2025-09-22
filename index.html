@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>축제 주점 주문</title>
+</head>
+<body>
+  <h1>🎉 축제 주점 주문</h1>
+  <form id="orderForm">
+    <label>테이블 번호: <input type="text" name="table" required></label><br><br>
+    <label>메뉴: <input type="text" name="menu" required></label><br><br>
+    <label>수량: <input type="number" name="quantity" min="1" required></label><br><br>
+    <button type="submit">주문하기</button>
+  </form>
+
+  <p id="result"></p>
+
+  <script>
+    const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbypSmaWMkR4p4EoSw2AER0NQF2cQSG57QmaHqyQlymrfNaJ-0iuqpUc82twsupmFuY/exec";
+
+    document.getElementById("orderForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const form = new FormData(e.target);
+      const data = new URLSearchParams();
+      for (const pair of form.entries()) {
+        data.append(pair[0], pair[1]);
+      }
+
+      fetch(WEBAPP_URL, {
+        method: "POST",
+        body: data
+      })
+      .then(res => res.text())
+      .then(txt => {
+        document.getElementById("result").innerText = "✅ 주문 완료!";
+        e.target.reset();
+      })
+      .catch(err => {
+        document.getElementById("result").innerText = "❌ 오류 발생: " + err;
+      });
+    });
+  </script>
+</body>
+</html>
